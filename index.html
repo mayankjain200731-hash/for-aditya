@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Aditya 🫂</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  background: linear-gradient(-45deg, #141e30, #243b55, #0f2027, #1c1c1c);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(white 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.05;
+  animation: moveParticles 60s linear infinite;
+}
+
+@keyframes moveParticles {
+  from {background-position: 0 0;}
+  to {background-position: 1000px 1000px;}
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: 2s ease;
+}
+
+.active {
+  opacity: 1;
+}
+
+.card {
+  backdrop-filter: blur(15px);
+  background: rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 40px;
+  width: 80%;
+  max-width: 800px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(0,0,0,0.5);
+  animation: zoom 8s infinite alternate ease-in-out;
+}
+
+@keyframes zoom {
+  from {transform: scale(1);}
+  to {transform: scale(1.03);}
+}
+
+h1 {
+  font-size: 90px;
+  letter-spacing: 3px;
+}
+
+h2 {
+  font-size: 60px;
+}
+
+.glow {
+  text-shadow: 0 0 20px #00f7ff, 0 0 40px #00f7ff;
+}
+
+p {
+  font-size: 22px;
+  line-height: 1.6;
+}
+
+.credit {
+  margin-top: 30px;
+  font-size: 14px;
+  opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="particles"></div>
+
+<div class="slide active">
+  <div class="card">
+    <h1>Brother 🫂</h1>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="card">
+    <p>Aditya…  
+    A simple thank you is not enough today.</p>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="card">
+    <p>You chose me as your partner.  
+    That choice means trust.</p>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="card">
+    <p>That trust means respect.  
+    And I value that deeply.</p>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="card">
+    <h2 class="glow">Thank You, Aditya 👑</h2>
+    <p>I’m proud to stand beside you. Always.</p>
+    <div class="credit">Made with respect by Mayank Jain</div>
+  </div>
+</div>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let current = 0;
+
+function nextSlide() {
+  slides[current].classList.remove("active");
+  current++;
+
+  if (current < slides.length) {
+    slides[current].classList.add("active");
+  }
+}
+
+setInterval(() => {
+  if (current < slides.length - 1) {
+    nextSlide();
+  }
+}, 5000);
+</script>
+
+</body>
+</html>
